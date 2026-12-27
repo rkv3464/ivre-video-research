@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset-record.schema.json",
+  "title": "IVRE local clip manifest record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "clip_id", "source_group", "split", "frames_dir", "frame_count", "width", "height", "fps", "prompt", "brand", "rights"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "clip_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"},
+    "source_group": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"},
+    "split": {"enum": ["train", "val", "test"]},
+    "frames_dir": {"type": "string", "minLength": 1, "maxLength": 500},
+    "frame_count": {"type": "integer", "minimum": 2, "maximum": 32},
+    "width": {"type": "integer", "minimum": 8, "maximum": 256, "multipleOf": 4},
+    "height": {"type": "integer", "minimum": 8, "maximum": 256, "multipleOf": 4},
+    "fps": {"type": "integer", "minimum": 1, "maximum": 60},
+    "prompt": {"type": "string", "minLength": 1, "maxLength": 512},
+    "brand": {"$ref": "brand.schema.json"},
+    "rights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "license", "evidence_ref", "training_allowed", "commercial_use_allowed", "consent_reviewed"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "license": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "evidence_ref": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "training_allowed": {"const": true},
+        "commercial_use_allowed": {"const": true},
+        "consent_reviewed": {"const": true}
+      }
+    }
+  },
+  "$comment": "One JSON object per line. Runtime also validates exact config dimensions/fps, UTF-8 budgets, safe paths, frames, duplicate IDs/directories and cross-split source groups."
+}

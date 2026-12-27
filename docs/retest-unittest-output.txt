@@ -1,0 +1,30 @@
+test_bad_frame_size (test_contracts.ContractTests.test_bad_frame_size) ... ok
+test_brand_and_prompt_budget (test_contracts.ContractTests.test_brand_and_prompt_budget) ... ok
+test_cli_reject_request (test_contracts.ContractTests.test_cli_reject_request) ... ok
+test_cli_validate (test_contracts.ContractTests.test_cli_validate) ... ok
+test_config_validation (test_contracts.ContractTests.test_config_validation) ... ok
+test_directory_alias (test_contracts.ContractTests.test_directory_alias) ... ok
+test_duplicate_clip (test_contracts.ContractTests.test_duplicate_clip) ... ok
+test_examples_and_schemas_parse (test_contracts.ContractTests.test_examples_and_schemas_parse) ... ok
+test_geometry_mismatch (test_contracts.ContractTests.test_geometry_mismatch) ... ok
+test_missing_frame (test_contracts.ContractTests.test_missing_frame) ... ok
+test_request_unknown_and_boolean_seed (test_contracts.ContractTests.test_request_unknown_and_boolean_seed) ... ok
+test_request_validation (test_contracts.ContractTests.test_request_validation) ... ok
+test_rights_fail_closed (test_contracts.ContractTests.test_rights_fail_closed) ... ok
+test_source_leakage (test_contracts.ContractTests.test_source_leakage) ... ok
+test_strict_json (test_contracts.ContractTests.test_strict_json) ... ok
+test_symlink_escape (test_contracts.ContractTests.test_symlink_escape) ... ok
+test_tokenization_and_palette (test_contracts.ContractTests.test_tokenization_and_palette) ... ok
+test_traversal (test_contracts.ContractTests.test_traversal) ... ok
+test_valid_manifest_and_splits (test_contracts.ContractTests.test_valid_manifest_and_splits) ... ok
+test_y4m_output (test_contracts.ContractTests.test_y4m_output) ... ok
+test_forward_diffusion_and_seeded_ddim (test_model.ModelTests.test_forward_diffusion_and_seeded_ddim) ... skipped 'PyTorch not installed'
+test_gradient_and_parameter_update (test_model.ModelTests.test_gradient_and_parameter_update) ... skipped 'PyTorch not installed'
+test_shape_and_temporal_coupling (test_model.ModelTests.test_shape_and_temporal_coupling) ... skipped 'PyTorch not installed'
+test_text_brand_palette_effect_and_null (test_model.ModelTests.test_text_brand_palette_effect_and_null) ... skipped 'PyTorch not installed'
+test_train_resume_evaluate_generate (test_model.ModelTests.test_train_resume_evaluate_generate) ... skipped 'PyTorch not installed'
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.484s
+
+OK (skipped=5)

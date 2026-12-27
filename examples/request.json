@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "request_id": "demo-product-001",
+  "prompt": "Studio product shot of a ceramic bottle on stone, slow orbit, natural reflections, soft window light",
+  "brand": {
+    "brand_id": "example-brand",
+    "style": "Minimal luxury, cinematic, warm neutral lighting, understated composition",
+    "palette": ["#E7DCC8","#2B2824","#B88F61"]
+  },
+  "seed": 42,
+  "guidance_scale": 3.0,
+  "sampler_steps": 50
+}

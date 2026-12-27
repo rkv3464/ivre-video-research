@@ -1,0 +1,13 @@
+{
+  "frames": 8,
+  "height": 64,
+  "width": 96,
+  "fps": 8,
+  "base_channels": 32,
+  "context_dim": 64,
+  "attention_heads": 4,
+  "max_prompt_bytes": 192,
+  "max_style_bytes": 128,
+  "diffusion_steps": 1000,
+  "condition_dropout": 0.15
+}

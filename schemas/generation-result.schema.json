@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "generation-result.schema.json",
+  "title": "IVRE inference success result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","request_id","status","model_version","checkpoint_sha256","training_steps","seed","sampler","sampler_steps","guidance_scale","brand_id","width","height","frames","fps","duration_seconds","artifact","quality_status","device"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {"type": "string"},
+    "status": {"const": "completed"},
+    "model_version": {"type": "string"},
+    "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "training_steps": {"type": "integer", "minimum": 1},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "sampler": {"const": "ddim_eta0"},
+    "sampler_steps": {"type": "integer", "minimum": 2},
+    "guidance_scale": {"type": "number", "minimum": 0, "maximum": 12},
+    "brand_id": {"type": "string"},
+    "width": {"type": "integer", "minimum": 8},
+    "height": {"type": "integer", "minimum": 8},
+    "frames": {"type": "integer", "minimum": 2},
+    "fps": {"type": "integer", "minimum": 1},
+    "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path","media_type","sha256","bytes"],
+      "properties": {
+        "path": {"const": "video.y4m"},
+        "media_type": {"const": "video/x-yuv4mpeg"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "quality_status": {"const": "research_unverified"},
+    "device": {"type": "string"}
+  }
+}

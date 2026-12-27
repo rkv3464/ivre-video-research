@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "generation-request.schema.json",
+  "title": "IVRE inference request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "prompt", "brand", "seed", "guidance_scale", "sampler_steps"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"},
+    "prompt": {"type": "string", "minLength": 1, "maxLength": 512},
+    "brand": {"$ref": "brand.schema.json"},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "guidance_scale": {"type": "number", "minimum": 0, "maximum": 12},
+    "sampler_steps": {"type": "integer", "minimum": 2, "maximum": 4000}
+  },
+  "$comment": "Runtime is authoritative and additionally enforces checkpoint-specific UTF-8 byte and sampler-step budgets."
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brand.schema.json",
+  "title": "IVRE brand conditioning v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["brand_id", "style", "palette"],
+  "properties": {
+    "brand_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"},
+    "style": {"type": "string", "minLength": 1, "maxLength": 512},
+    "palette": {"type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}
+  },
+  "$comment": "Runtime enforces nonblank style, configured UTF-8 byte budget, and case-insensitive unique palette colors."
+}

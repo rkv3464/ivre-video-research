@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ivre-video-research"
+version = "0.1.0"
+description = "Standalone experimental text- and brand-conditioned pixel video diffusion"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.5,<3"]
+
+[project.scripts]
+ivre-video = "ivre_video.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ivre_video*"]
